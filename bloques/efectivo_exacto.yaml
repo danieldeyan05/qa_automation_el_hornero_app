@@ -1,0 +1,21 @@
+# Efectivo con «Pagar con el valor exacto».
+appId: com.hornero.ec.spark
+---
+- runFlow: ver_metodos_de_pago.yaml
+- tapOn:
+    text: "Efectivo"
+    waitToSettleTimeoutMs: 800
+- runFlow:
+    when:
+      notVisible:
+        text: "Pagar con el valor exacto"
+        checked: true
+    commands:
+      - tapOn:
+          waitToSettleTimeoutMs: 800
+          text: "Pagar con el valor exacto"
+          rightOf: "Pagar con el valor exacto"
+- assertVisible:
+    text: "Pagar con el valor exacto"
+    checked: true
+- runFlow: aceptar_terminos.yaml

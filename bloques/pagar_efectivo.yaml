@@ -1,0 +1,10 @@
+# Crea el pedido (staging). La ficha del pedido la comprueba validar_pedido.yaml.
+appId: com.hornero.ec.spark
+---
+- takeScreenshot: antes_de_pagar
+- tapOn:
+    text: "Pagar ahora.*"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    notVisible: "Pagar ahora.*"
+    timeout: 60000

@@ -1,0 +1,19 @@
+# Cuenta nueva con un alias único de Gmail (REG_CORREO) › OTP › formulario › el perfil es el de la cuenta creada.
+appId: com.hornero.ec.spark
+---
+- runFlow:
+    file: pedir_otp.yaml
+    env: { CORREO_OTP: "${MAESTRO_HW_REG_CORREO}" }
+- runFlow: formulario_registro.yaml
+- extendedWaitUntil:
+    visible: "Perfil"
+    timeout: 20000
+- tapOn:
+    text: "Perfil"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: "Hola, ${MAESTRO_HW_REG_NOMBRE}.*"
+    timeout: 15000
+- assertVisible: ${MAESTRO_HW_REG_CORREO_REGEX}
+- assertNotVisible: "Ingresa con tu cuenta"
+- takeScreenshot: cuenta_creada

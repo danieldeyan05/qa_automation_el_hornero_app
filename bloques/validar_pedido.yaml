@@ -1,0 +1,13 @@
+# Ficha del pedido: código, tienda y método de pago (METODO: regex).
+appId: com.hornero.ec.spark
+---
+- scrollUntilVisible:
+    element: "C[oó]digo de pedido: .+"
+    timeout: 120000
+    speed: 60
+- assertVisible: ${MAESTRO_HW_TIENDA}
+- assertVisible: "Método de pago"
+- assertVisible: ${METODO}
+- takeScreenshot: pedido
+- copyTextFrom: "C[oó]digo de pedido: .+"
+- runScript: ../scripts/pedido.js

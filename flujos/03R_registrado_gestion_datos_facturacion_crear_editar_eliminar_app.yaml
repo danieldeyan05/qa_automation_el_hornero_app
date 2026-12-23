@@ -1,0 +1,9 @@
+# Perfil › Datos de facturación: crear, editar y eliminar. Equivale a 03R_registrado_gestion_datos_facturacion_crear_editar_eliminar_web.py
+appId: com.hornero.ec.spark
+name: 03R_registrado_gestion_datos_facturacion_crear_editar_eliminar_app
+tags:
+  - registrado
+---
+- runFlow: ../bloques/abrir_app.yaml
+- runFlow: ../bloques/iniciar_sesion.yaml
+- runFlow: ../bloques/gestion_facturacion.yaml

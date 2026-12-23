@@ -1,0 +1,30 @@
+# Con el panel «Dirección» abierto: usa la dirección guardada con la etiqueta o, si no existe, la crea en el mapa.
+appId: com.hornero.ec.spark
+---
+- extendedWaitUntil:
+    visible: "Buscar dirección"
+    timeout: 15000
+- runFlow:
+    when:
+      notVisible: "${MAESTRO_HW_ETIQUETA}\\. .*"
+    commands:
+      - tapOn:
+          text: "Buscar dirección"
+          waitToSettleTimeoutMs: 800
+      - runFlow:
+          file: direccion_en_mapa.yaml
+          env: { CALLE: "${MAESTRO_HW_DIRECCION_TEXTO}" }
+# Al crearla, la app puede volver al panel o seguir directamente al menú.
+- extendedWaitUntil:
+    visible: "Continuar|Confirmar|Menú|Crear nuevo carrito"
+    timeout: 20000
+- runFlow:
+    when:
+      visible: "Continuar|Confirmar"
+    commands:
+      - tapOn:
+          text: "${MAESTRO_HW_ETIQUETA}\\. .*"
+          waitToSettleTimeoutMs: 800
+      - tapOn:
+          text: "Continuar|Confirmar"
+          waitToSettleTimeoutMs: 800

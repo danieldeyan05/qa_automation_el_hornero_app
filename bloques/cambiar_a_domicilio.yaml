@@ -1,0 +1,15 @@
+# Con productos de pickup en el carrito: Inicio › Atrás al menú › Domicilio › dirección › «Crear nuevo carrito».
+appId: com.hornero.ec.spark
+---
+- runFlow: volver_a_modo.yaml
+- tapOn:
+    text: "Domicilio"
+    waitToSettleTimeoutMs: 800
+- runFlow: elegir_direccion.yaml
+- extendedWaitUntil:
+    visible: "Crear nuevo carrito"
+    timeout: 15000
+- takeScreenshot: cambio_de_modo
+- tapOn:
+    text: "Crear nuevo carrito"
+    waitToSettleTimeoutMs: 800

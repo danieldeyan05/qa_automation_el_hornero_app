@@ -1,0 +1,28 @@
+# Login con OTP de la cuenta registrada (misma lógica que la web). Si ya está abierta no hace nada; si hay otra (p. ej. la de 01R), la cierra.
+appId: com.hornero.ec.spark
+---
+- tapOn:
+    text: "Perfil"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: "Hola,.*"
+    timeout: 15000
+- waitForAnimationToEnd:
+    timeout: 3000
+- runFlow:
+    when:
+      notVisible: ${MAESTRO_HW_CORREO}
+    commands:
+      - runFlow: cerrar_sesion.yaml
+      - runFlow:
+          file: pedir_otp.yaml
+          env: { CORREO_OTP: "${MAESTRO_HW_CORREO}" }
+      - extendedWaitUntil:
+          notVisible: "Ingresa el código.*"
+          timeout: 20000
+      - tapOn:
+          text: "Perfil"
+          waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: ${MAESTRO_HW_CORREO}
+    timeout: 15000

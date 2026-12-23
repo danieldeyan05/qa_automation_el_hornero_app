@@ -1,0 +1,7 @@
+# Pickup: QR de retiro en la parte alta de la ficha.
+appId: com.hornero.ec.spark
+---
+- scrollUntilVisible:
+    element: "Presenta este código.*"
+    direction: UP
+    speed: 60

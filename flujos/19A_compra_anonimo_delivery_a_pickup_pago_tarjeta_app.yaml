@@ -1,0 +1,23 @@
+# Anónimo: domicilio y cambio a pickup con carrito · tarjeta + 3DS. Equivale a 19A_compra_anonimo_delivery_a_pickup_pago_tarjeta_web.py
+appId: com.hornero.ec.spark
+name: 19A_compra_anonimo_delivery_a_pickup_pago_tarjeta_app
+tags:
+  - anonimo
+---
+- runFlow: ../bloques/abrir_app.yaml
+- runFlow: ../bloques/cerrar_sesion.yaml
+- runFlow: ../bloques/vaciar_carrito.yaml
+- tapOn:
+    text: "A domicilio"
+    waitToSettleTimeoutMs: 800
+- runFlow: ../bloques/elegir_direccion.yaml
+- runFlow: ../bloques/agregar_producto.yaml
+- runFlow: ../bloques/cambiar_a_pickup.yaml
+- runFlow: ../bloques/agregar_producto.yaml
+- runFlow: ../bloques/ir_a_checkout.yaml
+- runFlow: ../bloques/datos_anonimo.yaml
+- runFlow: ../bloques/pagar_tarjeta.yaml
+- runFlow:
+    file: ../bloques/validar_pedido.yaml
+    env: { METODO: "Tarjeta.*" }
+- runFlow: ../bloques/validar_retiro.yaml

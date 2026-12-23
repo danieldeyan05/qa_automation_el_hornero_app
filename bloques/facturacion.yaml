@@ -1,0 +1,5 @@
+# La factura sale con los datos guardados en la cuenta (nombre y documento).
+appId: com.hornero.ec.spark
+---
+- assertVisible: ${MAESTRO_HW_FACT_NOMBRE}
+- assertVisible: "CI ${MAESTRO_HW_DOC_NUMERO}"

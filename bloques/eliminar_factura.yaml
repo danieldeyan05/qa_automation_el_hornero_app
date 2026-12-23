@@ -1,0 +1,23 @@
+# Elimina el registro de facturación REGISTRO (nombre exacto) y comprueba, con la lista a la vista, que ya no está.
+appId: com.hornero.ec.spark
+---
+- runFlow:
+    file: abrir_acciones.yaml
+    env: { REGISTRO: "${REGISTRO}" }
+- tapOn:
+    text: "Eliminar"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: "Eliminar mis datos de facturación"
+    timeout: 5000
+- tapOn:
+    text: "Eliminar mis datos de facturación"
+    waitToSettleTimeoutMs: 800
+# El panel oculta la lista: esperar a que vuelva antes de afirmar que el registro no está.
+- extendedWaitUntil:
+    visible: "Agregar nuevos datos de facturación"
+    timeout: 15000
+- extendedWaitUntil:
+    notVisible: "${REGISTRO}, .*"
+    timeout: 10000
+- assertVisible: "Agregar nuevos datos de facturación"

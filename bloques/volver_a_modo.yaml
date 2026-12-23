@@ -1,0 +1,11 @@
+# Desde el buscador vuelve hasta la cabecera «Domicilio | Recoger» del menú.
+appId: com.hornero.ec.spark
+---
+- repeat:
+    times: 3
+    while:
+      notVisible: "Recoger"
+    commands:
+      - tapOn:
+          text: "Atrás"
+          waitToSettleTimeoutMs: 800

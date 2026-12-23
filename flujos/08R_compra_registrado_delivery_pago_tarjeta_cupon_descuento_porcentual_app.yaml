@@ -1,0 +1,22 @@
+# Cupón 15 % · factura · tarjeta + 3DS. Equivale a 08R_compra_registrado_delivery_pago_tarjeta_cupon_descuento_porcentual_web.py
+appId: com.hornero.ec.spark
+name: 08R_compra_registrado_delivery_pago_tarjeta_cupon_descuento_porcentual_app
+tags:
+  - registrado
+---
+- runFlow: ../bloques/abrir_app.yaml
+- runFlow: ../bloques/iniciar_sesion.yaml
+- runFlow: ../bloques/vaciar_carrito.yaml
+- tapOn:
+    text: "A domicilio"
+    waitToSettleTimeoutMs: 800
+- runFlow: ../bloques/elegir_direccion.yaml
+- runFlow: ../bloques/agregar_producto.yaml
+- runFlow: ../bloques/cupon.yaml
+- runFlow: ../bloques/ir_a_checkout.yaml
+- runFlow: ../bloques/datos_registrado.yaml
+- runFlow: ../bloques/facturacion.yaml
+- runFlow: ../bloques/pagar_tarjeta.yaml
+- runFlow:
+    file: ../bloques/validar_pedido.yaml
+    env: { METODO: "Tarjeta.*" }

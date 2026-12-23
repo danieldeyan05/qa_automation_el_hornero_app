@@ -1,0 +1,78 @@
+# Crear › editar (RUC) › eliminar SOLO el registro de esta corrida (nombre con sufijo único).
+appId: com.hornero.ec.spark
+---
+- evalScript: ${output.nuevo = MAESTRO_HW_FACT_NOMBRE + ' ' + MAESTRO_HW_SUFIJO}
+- evalScript: ${output.editado = MAESTRO_HW_FACT_EDITADO + ' ' + MAESTRO_HW_SUFIJO}
+- tapOn:
+    text: "Datos de facturación"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: "Agregar nuevos datos de facturación"
+    timeout: 15000
+- tapOn:
+    text: "Agregar nuevos datos de facturación"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: "Nuevos datos de facturación"
+    timeout: 10000
+- runFlow:
+    file: escribir.yaml
+    env: { CAMPO: "Nombres / Razón social", VALOR: "${output.nuevo}" }
+- tapOn:
+    text: "email@email.com"
+    waitToSettleTimeoutMs: 800
+- inputText: ${MAESTRO_HW_CORREO}
+- runFlow: cerrar_teclado.yaml
+- tapOn:
+    text: "0000000000"
+    waitToSettleTimeoutMs: 800
+- inputText: ${MAESTRO_HW_DOC_NUMERO}
+- runFlow: cerrar_teclado.yaml
+- tapOn:
+    text: "99 920 1300"
+    waitToSettleTimeoutMs: 800
+- inputText: ${MAESTRO_HW_REG_TELEFONO}
+- runFlow: cerrar_teclado.yaml
+- runFlow:
+    file: escribir.yaml
+    env: { CAMPO: "Dirección", VALOR: "${MAESTRO_HW_FACT_DIRECCION}" }
+- takeScreenshot: factura_nueva
+- tapOn:
+    text: "Guardar datos de facturación"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: "${output.nuevo}, .*"
+    timeout: 15000
+# Editar
+- tapOn:
+    text:  # tocar la fila abre la edición
+    waitToSettleTimeoutMs: 800
+    text: "${output.nuevo}, .*"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: "Guardar.*"
+    timeout: 10000
+- runFlow:
+    file: llenar.yaml
+    env: { CAMPO: "Nombres / Razón social", VALOR: "${output.editado}" }
+- tapOn:
+    waitToSettleTimeoutMs: 800
+    text: "Tipo de documento"
+    index: 1
+- tapOn:
+    text: "RUC"
+    waitToSettleTimeoutMs: 800
+- runFlow:
+    file: llenar.yaml
+    env: { CAMPO: "Número de documento", VALOR: "${MAESTRO_HW_FACT_RUC}" }
+- tapOn:
+    text: "Guardar.*"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: "${output.editado}, ${MAESTRO_HW_FACT_RUC}"
+    timeout: 15000
+- takeScreenshot: factura_editada
+# Eliminar
+- runFlow:
+    file: eliminar_factura.yaml
+    env: { REGISTRO: "${output.editado}" }

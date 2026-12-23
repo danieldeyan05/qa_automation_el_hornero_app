@@ -1,0 +1,46 @@
+# Checkout anónimo: los campos ya traen los datos del último pedido, así que se borran antes de escribir.
+appId: com.hornero.ec.spark
+---
+- extendedWaitUntil:
+    visible: "DATOS DE LA COMPRA"
+    timeout: 15000
+- runFlow:
+    file: llenar.yaml
+    env: { CAMPO: "Nombre", VALOR: "${MAESTRO_HW_INV_NOMBRE}" }
+- runFlow:
+    file: llenar.yaml
+    env: { CAMPO: "Apellido", VALOR: "${MAESTRO_HW_INV_APELLIDO}" }
+- runFlow:
+    file: llenar.yaml
+    env: { CAMPO: "Correo electrónico", VALOR: "${MAESTRO_HW_INV_CORREO}" }
+# Swipes lentos: sin inercia, el campo siguiente queda a la vista y por encima de la barra.
+- swipe:
+    start: "50%, 60%"
+    end: "50%, 47%"
+    duration: 1000
+- runFlow:
+    file: llenar.yaml
+    env: { CAMPO: "Número de teléfono", VALOR: "${MAESTRO_HW_INV_TELEFONO}" }
+- swipe:
+    start: "50%, 60%"
+    end: "50%, 47%"
+    duration: 1000
+- runFlow:
+    file: llenar.yaml
+    env: { CAMPO: "Número de documento", VALOR: "${MAESTRO_HW_DOC_NUMERO}" }
+# «Cédula» en gris es solo la ayuda del campo: sin elegirla, «Pagar ahora» pide completar los datos.
+- tapOn:
+    text: "Tipo de documento"
+    index: 1
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: "Pasaporte"
+    timeout: 10000
+- tapOn:
+    text: "Cédula"
+    above: "Pasaporte"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    notVisible: "Pasaporte"
+    timeout: 10000
+- takeScreenshot: datos_comprador

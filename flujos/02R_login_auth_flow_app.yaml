@@ -1,0 +1,10 @@
+# Inicio de sesión con OTP y validación del perfil. Equivale a 02R_login_auth_flow_web.py
+appId: com.hornero.ec.spark
+name: 02R_login_auth_flow_app
+tags:
+  - registrado
+---
+- runFlow: ../bloques/abrir_app.yaml
+- runFlow: ../bloques/cerrar_sesion.yaml
+- runFlow: ../bloques/iniciar_sesion.yaml
+- runFlow: ../bloques/validar_perfil.yaml

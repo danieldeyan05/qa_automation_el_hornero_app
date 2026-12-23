@@ -1,0 +1,49 @@
+# Menú › categoría › buscar PRODUCTO › opciones › Añadir › comprobar que entró al carrito.
+appId: com.hornero.ec.spark
+---
+- extendedWaitUntil:
+    visible: "Menú"
+    timeout: 20000
+- tapOn:
+    text: "COMBOS"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: "Buscar"
+    timeout: 15000
+- tapOn:
+    text: "Buscar"
+    waitToSettleTimeoutMs: 800
+- waitForAnimationToEnd:
+    timeout: 3000
+- inputText: ${MAESTRO_HW_PRODUCTO}
+- extendedWaitUntil:
+    visible: "(Desde )?\\$\\d.*"
+    timeout: 15000
+- runFlow: cerrar_teclado.yaml
+- tapOn:
+    text: "(Desde )?\\$\\d.*"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: "Añadir"
+    timeout: 15000
+- assertVisible: "${MAESTRO_HW_PRODUCTO}.*"
+- runFlow:
+    file: opcion.yaml
+    env: { OPCION: "${MAESTRO_HW_OPCION_1}" }
+- runFlow:
+    file: opcion.yaml
+    env: { OPCION: "${MAESTRO_HW_OPCION_2}" }
+- runFlow:
+    file: opcion.yaml
+    env: { OPCION: "${MAESTRO_HW_OPCION_3}" }
+- runFlow:
+    when: { true: "${MAESTRO_HW_OPCION_4 != '-'}" }
+    file: opcion.yaml
+    env: { OPCION: "${MAESTRO_HW_OPCION_4}" }
+- assertNotVisible: "\\$0,00"
+- tapOn:
+    text: "Añadir"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: "Carrito, 1 notificación nueva"
+    timeout: 15000

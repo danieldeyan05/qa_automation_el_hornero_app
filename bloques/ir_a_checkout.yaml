@@ -1,0 +1,28 @@
+# Carrito › confirmar tienda y dirección (solo a domicilio) › Ir a pagar › checkout.
+appId: com.hornero.ec.spark
+---
+- tapOn:
+    text: "Carrito.*"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: "Ir a pagar.*"
+    timeout: 15000
+# El carrito conserva el desplazamiento: se vuelve al producto.
+- scrollUntilVisible:
+    element: "${MAESTRO_HW_PRODUCTO}.*"
+    direction: UP
+- runFlow:
+    when:
+      visible: "Confirmo que quiero hacer mi pedido.*"
+    commands:
+      - tapOn:
+          text: "Confirmo que quiero hacer mi pedido.*"
+          waitToSettleTimeoutMs: 800
+- takeScreenshot: carrito
+- tapOn:
+    waitToSettleTimeoutMs: 800
+    text: "Ir a pagar.*"
+    enabled: true
+- extendedWaitUntil:
+    visible: "Pagar ahora.*"
+    timeout: 20000

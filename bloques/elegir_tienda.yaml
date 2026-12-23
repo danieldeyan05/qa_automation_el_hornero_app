@@ -1,0 +1,28 @@
+# Con «Selecciona un restaurante» abierto: busca, elige la sugerencia y luego la tienda TIENDA.
+appId: com.hornero.ec.spark
+---
+- extendedWaitUntil:
+    visible: "Selecciona un restaurante"
+    timeout: 15000
+- tapOn:
+    text: "Buscar local"
+    waitToSettleTimeoutMs: 800
+- inputText: ${MAESTRO_HW_BUSQUEDA_TIENDA}
+- extendedWaitUntil:
+    visible: "${MAESTRO_HW_BUSQUEDA_TIENDA}, Quito.*"
+    timeout: 15000
+- tapOn:
+    text: "${MAESTRO_HW_BUSQUEDA_TIENDA}, Quito.*"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: "${MAESTRO_HW_TIENDA}\\. a .*"
+    timeout: 15000
+- tapOn:
+    text: "${MAESTRO_HW_TIENDA}\\. a .*"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: "Seleccionar Restaurante"
+    timeout: 15000
+- tapOn:
+    text: "Seleccionar Restaurante"
+    waitToSettleTimeoutMs: 800

@@ -1,0 +1,6 @@
+# Checkout con cuenta: la app no pide comprador, muestra los datos de facturación guardados.
+appId: com.hornero.ec.spark
+---
+- extendedWaitUntil:
+    visible: "DATOS DE FACTURACIÓN"
+    timeout: 15000

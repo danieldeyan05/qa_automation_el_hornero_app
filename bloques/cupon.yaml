@@ -1,0 +1,34 @@
+# Carrito › aplica el cupón MAESTRO_HW_CUPON y comprueba que el descuento o el regalo se ve.
+appId: com.hornero.ec.spark
+---
+- tapOn:
+    text: "Carrito.*"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: "Ingresar código aquí.*"
+    timeout: 15000
+- tapOn:
+    text: "Ingresar código aquí.*"
+    waitToSettleTimeoutMs: 800
+- inputText: ${MAESTRO_HW_CUPON}
+- runFlow: cerrar_teclado.yaml
+- tapOn:
+    text: "Aplicar"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: "Quitar cupón"
+    timeout: 15000
+- assertNotVisible: "El monto de la recompensa no coincide.*"
+- takeScreenshot: cupon
+- scrollUntilVisible:
+    element: "Total a pagar"
+- assertVisible: "Descuentos"
+- assertVisible: "- \\$(?!0,00).*"
+- runFlow:
+    when: { true: "${MAESTRO_HW_FLUJO == '11R'}" }
+    commands:
+      - assertVisible: "Gratis con cupón"
+- takeScreenshot: cupon_descuento
+- tapOn:
+    text: "Cerrar carrito"
+    waitToSettleTimeoutMs: 800

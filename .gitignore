@@ -1,0 +1,5 @@
+.env
+evidencias/
+__pycache__/
+*.log
+reporte.html

@@ -1,0 +1,37 @@
+# Deja el carrito vacío y termina en la portada («A domicilio» / «Recoge en tienda»).
+appId: com.hornero.ec.spark
+---
+- tapOn:
+    text: "Carrito.*"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: "Tu carrito está vacío|Ir a pagar.*"
+    timeout: 15000
+- runFlow:
+    when:
+      visible: "Ir a pagar.*"
+    commands:
+      # Con el total a la vista, «Vaciar carrito» queda por encima de la barra «Ir a pagar».
+      - scrollUntilVisible:
+          element: "Total a pagar"
+      - waitForAnimationToEnd:
+          timeout: 2000
+      - tapOn:
+          text: "Vaciar carrito"
+          waitToSettleTimeoutMs: 800
+      - extendedWaitUntil:
+          visible: "Tu carrito está vacío"
+          timeout: 10000
+- tapOn:
+    text: "Cerrar carrito"
+    waitToSettleTimeoutMs: 800
+- runFlow:
+    when:
+      notVisible: "A domicilio"
+    commands:
+      - tapOn:
+          text: "Atrás"
+          waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: "A domicilio"
+    timeout: 10000

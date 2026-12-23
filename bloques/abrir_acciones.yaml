@@ -1,0 +1,14 @@
+# Abre «Abrir acciones» de la fila REGISTRO y comprueba que el panel es de ese registro (no de otro de la cuenta).
+appId: com.hornero.ec.spark
+---
+- scrollUntilVisible:
+    element: "${REGISTRO}, .*"
+    centerElement: true
+- tapOn:
+    waitToSettleTimeoutMs: 800
+    text: "Abrir acciones"
+    below: "${REGISTRO}, .*"
+- extendedWaitUntil:
+    visible: "Editar"
+    timeout: 5000
+- assertVisible: ${REGISTRO}

@@ -1,0 +1,32 @@
+# Efectivo con cambio: paga con más del total (el monto del .env, o uno mayor si no alcanza) y comprueba el cambio.
+appId: com.hornero.ec.spark
+---
+- runFlow: ver_metodos_de_pago.yaml
+- tapOn:
+    text: "Efectivo"
+    waitToSettleTimeoutMs: 800
+- runFlow:
+    when:
+      visible:
+        text: "Pagar con el valor exacto"
+        checked: true
+    commands:
+      - tapOn:
+          waitToSettleTimeoutMs: 800
+          text: "Pagar con el valor exacto"
+          checked: true
+# Con el comentario a la vista, el monto queda por encima de la barra «Pagar ahora».
+- scrollUntilVisible:
+    element: "COMENTARIO PARA EL LOCAL"
+    speed: 20
+- tapOn:
+    text: "\\$0.00"
+    waitToSettleTimeoutMs: 800
+- copyTextFrom: "Pagar ahora.*"
+- runScript:
+    file: ../scripts/monto.js
+    env: { MONTO: "${MAESTRO_HW_MONTO}" }
+- inputText: ${output.monto}
+- runFlow: cerrar_teclado.yaml
+- assertVisible: "Tu cambio: .${output.cambio}"
+- runFlow: aceptar_terminos.yaml

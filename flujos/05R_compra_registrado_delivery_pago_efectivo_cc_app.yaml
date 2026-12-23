@@ -1,0 +1,21 @@
+# Dirección guardada · efectivo con cambio. Equivale a 05R_compra_registrado_delivery_pago_efectivo_cc_web.py
+appId: com.hornero.ec.spark
+name: 05R_compra_registrado_delivery_pago_efectivo_cc_app
+tags:
+  - registrado
+---
+- runFlow: ../bloques/abrir_app.yaml
+- runFlow: ../bloques/iniciar_sesion.yaml
+- runFlow: ../bloques/vaciar_carrito.yaml
+- tapOn:
+    text: "A domicilio"
+    waitToSettleTimeoutMs: 800
+- runFlow: ../bloques/elegir_direccion.yaml
+- runFlow: ../bloques/agregar_producto.yaml
+- runFlow: ../bloques/ir_a_checkout.yaml
+- runFlow: ../bloques/datos_registrado.yaml
+- runFlow: ../bloques/efectivo_cambio.yaml
+- runFlow: ../bloques/pagar_efectivo.yaml
+- runFlow:
+    file: ../bloques/validar_pedido.yaml
+    env: { METODO: "Efectivo.*" }

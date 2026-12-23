@@ -1,0 +1,23 @@
+# Pickup · factura · efectivo exacto. Equivale a 12R_compra_registrado_pickup_pago_efectivo_me_web.py
+appId: com.hornero.ec.spark
+name: 12R_compra_registrado_pickup_pago_efectivo_me_app
+tags:
+  - registrado
+---
+- runFlow: ../bloques/abrir_app.yaml
+- runFlow: ../bloques/iniciar_sesion.yaml
+- runFlow: ../bloques/vaciar_carrito.yaml
+- tapOn:
+    text: "Recoge en tienda"
+    waitToSettleTimeoutMs: 800
+- runFlow: ../bloques/elegir_tienda.yaml
+- runFlow: ../bloques/agregar_producto.yaml
+- runFlow: ../bloques/ir_a_checkout.yaml
+- runFlow: ../bloques/datos_registrado.yaml
+- runFlow: ../bloques/facturacion.yaml
+- runFlow: ../bloques/efectivo_exacto.yaml
+- runFlow: ../bloques/pagar_efectivo.yaml
+- runFlow:
+    file: ../bloques/validar_pedido.yaml
+    env: { METODO: "Efectivo.*" }
+- runFlow: ../bloques/validar_retiro.yaml

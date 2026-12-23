@@ -1,0 +1,20 @@
+# Marca la opción del producto cuyo nombre empieza por OPCION (con o sin recargo: «FINA», «PAN DE AJO, +2,40»).
+# Sin centerElement: en esta ficha la inercia lleva la opción bajo la barra de estado y el toque se pierde.
+# El swipe corto la aleja de la barra «Añadir».
+appId: com.hornero.ec.spark
+---
+- scrollUntilVisible:
+    element: "${OPCION}.*"
+    speed: 20
+- swipe:
+    start: "50%,60%"
+    end: "50%,42%"
+    duration: 800
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    text: "${OPCION}.*"
+    waitToSettleTimeoutMs: 800
+- assertVisible:
+    text: "${OPCION}.*"
+    checked: true

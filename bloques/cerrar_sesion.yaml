@@ -1,0 +1,36 @@
+# Deja la app sin sesión (flujos anónimos, 01R y 02R).
+appId: com.hornero.ec.spark
+---
+- tapOn:
+    text: "Perfil"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: "Hola,.*"
+    timeout: 15000
+- runFlow:
+    when:
+      notVisible: "Ingresa con tu cuenta"
+    commands:
+      - scrollUntilVisible:
+          element: "Cerrar sesión"
+          speed: 60
+      - tapOn:
+          text: "Cerrar sesión"
+          waitToSettleTimeoutMs: 800
+      - waitForAnimationToEnd:
+          timeout: 2000
+      - takeScreenshot: cerrar_sesion
+      - runFlow:
+          when:
+            visible: "Cancelar"
+          commands:
+            - tapOn:
+                waitToSettleTimeoutMs: 800
+                text: "Cerrar sesión|Sí.*|Confirmar|Salir"
+                index: -1
+      - tapOn:
+          text: "Perfil"
+          waitToSettleTimeoutMs: 800
+      - extendedWaitUntil:
+          visible: "Ingresa con tu cuenta"
+          timeout: 15000

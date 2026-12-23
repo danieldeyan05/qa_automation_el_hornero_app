@@ -1,0 +1,44 @@
+# «Un sólo paso más»: nombre, apellido, celular y las dos casillas legales › Crear mi cuenta.
+appId: com.hornero.ec.spark
+---
+- extendedWaitUntil:
+    visible: "Un sólo paso más"
+    timeout: 20000
+- runFlow:
+    file: escribir.yaml
+    env: { CAMPO: "Nombre", VALOR: "${MAESTRO_HW_REG_NOMBRE}" }
+- runFlow:
+    file: escribir.yaml
+    env: { CAMPO: "Apellido", VALOR: "${MAESTRO_HW_REG_APELLIDO}" }
+- tapOn:
+    text: "99 920 1300"
+    waitToSettleTimeoutMs: 800
+- inputText: ${MAESTRO_HW_REG_TELEFONO}
+- runFlow: cerrar_teclado.yaml
+- assertVisible: ${MAESTRO_HW_REG_NOMBRE}
+- assertVisible: ${MAESTRO_HW_REG_APELLIDO}
+- assertVisible: ${MAESTRO_HW_REG_TELEFONO}
+- tapOn:
+    text: "Confirmo que he leído y acepto.*"
+    waitToSettleTimeoutMs: 800
+- assertVisible:
+    text: "Confirmo que he leído y acepto.*"
+    checked: true
+- swipe:
+    start: "50%,60%"
+    end: "50%,35%"
+    duration: 1000
+- tapOn:
+    text: "Acepto todos los permisos.*"
+    waitToSettleTimeoutMs: 800
+- assertVisible:
+    text: "Acepto todos los permisos.*"
+    checked: true
+- takeScreenshot: registro
+- tapOn:
+    text: "Crear mi cuenta"
+    enabled: true
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    notVisible: "Crear mi cuenta"
+    timeout: 30000

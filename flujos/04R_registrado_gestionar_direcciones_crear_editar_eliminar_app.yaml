@@ -1,0 +1,9 @@
+# Perfil › Direcciones: crear, editar y eliminar. Equivale a 04R_registrado_gestionar_direcciones_crear_editar_eliminar_web.py
+appId: com.hornero.ec.spark
+name: 04R_registrado_gestionar_direcciones_crear_editar_eliminar_app
+tags:
+  - registrado
+---
+- runFlow: ../bloques/abrir_app.yaml
+- runFlow: ../bloques/iniciar_sesion.yaml
+- runFlow: ../bloques/gestion_direcciones.yaml

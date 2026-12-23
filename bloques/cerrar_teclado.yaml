@@ -1,0 +1,9 @@
+# Cierra el teclado solo si está abierto. No se usa hideKeyboard: envía Atrás y Escape, y en Android 15 el
+# Escape también es Atrás y cierra la pantalla; lo mismo hace un Atrás a ciegas si el teclado no se abrió.
+appId: com.hornero.ec.spark
+---
+- waitForAnimationToEnd:
+    timeout: 1500
+- runScript: ../scripts/teclado.js
+- waitForAnimationToEnd:
+    timeout: 1500

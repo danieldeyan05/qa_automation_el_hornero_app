@@ -1,0 +1,9 @@
+# Registro de cuenta nueva con OTP. Equivale a 01R_login_no_registrado_web.py
+appId: com.hornero.ec.spark
+name: 01R_login_no_registrado_app
+tags:
+  - registrado
+---
+- runFlow: ../bloques/abrir_app.yaml
+- runFlow: ../bloques/cerrar_sesion.yaml
+- runFlow: ../bloques/registrar_cuenta.yaml

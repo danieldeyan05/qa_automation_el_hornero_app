@@ -1,0 +1,28 @@
+# Formulario «Nueva tarjeta» y desafío 3DS.
+appId: com.hornero.ec.spark
+---
+- extendedWaitUntil:
+    visible: "1234 1234 1234 1234"
+    timeout: 20000
+- tapOn:
+    text: "1234 1234 1234 1234"
+    waitToSettleTimeoutMs: 800
+- inputText: ${MAESTRO_HW_TARJETA_NUMERO}
+- tapOn:
+    text: "MM/AA"
+    waitToSettleTimeoutMs: 800
+- inputText: ${MAESTRO_HW_TARJETA_VENCE}
+- tapOn:
+    text: "123"
+    waitToSettleTimeoutMs: 800
+- inputText: ${MAESTRO_HW_TARJETA_CVV}
+- runFlow: cerrar_teclado.yaml
+# Nunca guardar la tarjeta en la cuenta.
+- assertNotVisible:
+    text: "Guardar tarjeta para próximas compras"
+    checked: true
+- tapOn:
+    waitToSettleTimeoutMs: 800
+    text: "Pagar \\$.*"
+    enabled: true
+- runFlow: desafio_3ds.yaml

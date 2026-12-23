@@ -1,0 +1,47 @@
+# «Nueva dirección»: buscar › confirmar en el mapa › formulario (CALLE) › guardar.
+appId: com.hornero.ec.spark
+---
+- extendedWaitUntil:
+    visible: "Escribe tu dirección o un lugar"
+    timeout: 15000
+- tapOn:
+    text: "Escribe tu dirección o un lugar"
+    waitToSettleTimeoutMs: 800
+- inputText: ${MAESTRO_HW_DIRECCION}
+- extendedWaitUntil:
+    visible: "${MAESTRO_HW_DIRECCION}, Ecuador"
+    timeout: 15000
+- tapOn:
+    text: "${MAESTRO_HW_DIRECCION}, Ecuador"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: "Confirmar ubicación"
+    timeout: 15000
+- tapOn:
+    text: "Confirmar ubicación"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: "Guardar dirección"
+    timeout: 15000
+- runFlow:
+    file: escribir.yaml
+    env: { CAMPO: "Calle principal", VALOR: "${CALLE}" }
+- runFlow:
+    file: escribir.yaml
+    env: { CAMPO: "Calle secundaria", VALOR: "${CALLE}" }
+- tapOn:
+    text: "Ej: N37-188"
+    waitToSettleTimeoutMs: 800
+- inputText: "1"
+- runFlow: cerrar_teclado.yaml
+- tapOn:
+    text: "Ej: Piso 2 Dpto. B"
+    waitToSettleTimeoutMs: 800
+- inputText: "TEST"
+- runFlow: cerrar_teclado.yaml
+- tapOn:
+    text: ${MAESTRO_HW_ETIQUETA}
+    waitToSettleTimeoutMs: 800
+- tapOn:
+    text: "Guardar dirección"
+    waitToSettleTimeoutMs: 800

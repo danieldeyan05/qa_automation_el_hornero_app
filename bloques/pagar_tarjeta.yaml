@@ -1,0 +1,36 @@
+# Tarjeta › siempre «Nueva tarjeta» (nunca una guardada) › datos de PRUEBA › 3DS del sandbox.
+appId: com.hornero.ec.spark
+---
+- runFlow: ver_metodos_de_pago.yaml
+- tapOn:
+    text: "Tarjeta"
+    waitToSettleTimeoutMs: 800
+- assertVisible:
+    text: "Tarjeta"
+    checked: true
+- runFlow: aceptar_terminos.yaml
+- runFlow:
+    when:
+      notVisible: "Nueva tarjeta"
+    commands:
+      - scrollUntilVisible:
+          element: "Nueva tarjeta"
+          direction: UP
+          timeout: 6000
+          optional: true
+- runFlow:
+    when:
+      visible: "Nueva tarjeta"
+    commands:
+      - tapOn:
+          text: "Nueva tarjeta"
+          waitToSettleTimeoutMs: 800
+# Sin tarjetas guardadas (anónimo) el formulario lo abre «Pagar ahora».
+- runFlow:
+    when:
+      notVisible: "1234 1234 1234 1234"
+    commands:
+      - tapOn:
+          text: "Pagar ahora.*"
+          waitToSettleTimeoutMs: 800
+- runFlow: datos_tarjeta.yaml

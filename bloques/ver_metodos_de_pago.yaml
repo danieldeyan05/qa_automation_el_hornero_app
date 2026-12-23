@@ -1,0 +1,13 @@
+# Deja «MÉTODO DE PAGO» a la vista y por encima de la barra «Pagar ahora»: baja hasta el comentario y,
+# si la inercia se pasó, vuelve atrás.
+appId: com.hornero.ec.spark
+---
+- scrollUntilVisible:
+    element: "COMENTARIO PARA EL LOCAL"
+    speed: 20
+- scrollUntilVisible:
+    element: "MÉTODO DE PAGO"
+    direction: UP
+    speed: 20
+- waitForAnimationToEnd:
+    timeout: 2000

@@ -1,0 +1,16 @@
+# Escribe VALOR en el campo CAMPO, salvo que ya lo tenga (la app recuerda al último comprador).
+# La etiqueta y el campo tienen el mismo nombre: index 1 = el campo.
+appId: com.hornero.ec.spark
+---
+- runFlow:
+    when:
+      notVisible: ${VALOR}
+    commands:
+      - tapOn:
+          text: ${CAMPO}
+          index: 1
+          waitToSettleTimeoutMs: 800
+      - eraseText: 45
+      - inputText: ${VALOR}
+      - runFlow: cerrar_teclado.yaml
+- assertVisible: ${VALOR}

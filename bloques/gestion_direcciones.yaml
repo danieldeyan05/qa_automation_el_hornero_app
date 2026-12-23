@@ -1,0 +1,55 @@
+# Crear › editar › eliminar SOLO la dirección de esta corrida (calle con sufijo único).
+appId: com.hornero.ec.spark
+---
+- evalScript: ${output.nueva = 'Test ' + MAESTRO_HW_SUFIJO}
+- evalScript: ${output.editada = MAESTRO_HW_DIRECCION_EDITAR + ' ' + MAESTRO_HW_SUFIJO}
+- tapOn:
+    text: "Dirección de entrega"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: "Agregar nueva dirección"
+    timeout: 15000
+- tapOn:
+    text: "Agregar nueva dirección"
+    waitToSettleTimeoutMs: 800
+- runFlow:
+    file: direccion_en_mapa.yaml
+    env: { CALLE: "${output.nueva}" }
+- extendedWaitUntil:
+    visible: "Agregar nueva dirección"
+    timeout: 15000
+- scrollUntilVisible:
+    element: ".*${output.nueva}.*"
+    centerElement: true
+- takeScreenshot: direccion_nueva
+# Editar: tocar la fila abre el mapa y, al confirmar, el formulario con los datos.
+- tapOn:
+    text: ".*${output.nueva}.*"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: "Confirmar ubicación"
+    timeout: 15000
+- tapOn:
+    text: "Confirmar ubicación"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: "Guardar dirección"
+    timeout: 15000
+- assertVisible: ${output.nueva}
+- runFlow:
+    file: llenar.yaml
+    env: { CAMPO: "Calle principal", VALOR: "${output.editada}" }
+- tapOn:
+    text: "Guardar dirección"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: "Agregar nueva dirección"
+    timeout: 15000
+- scrollUntilVisible:
+    element: ".*${output.editada}.*"
+    centerElement: true
+- takeScreenshot: direccion_editada
+# Eliminar
+- runFlow:
+    file: eliminar_direccion.yaml
+    env: { CALLE: "${output.editada}" }

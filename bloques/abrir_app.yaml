@@ -1,0 +1,9 @@
+# Abre la app. No borra sus datos (dirección y sesión guardadas).
+appId: com.hornero.ec.spark
+---
+- launchApp:
+    stopApp: true
+# Portada («A domicilio») o, si ya había un modo de entrega elegido, el Menú («Domicilio»).
+- extendedWaitUntil:
+    visible: "A domicilio|Domicilio"
+    timeout: 30000

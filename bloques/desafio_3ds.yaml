@@ -1,0 +1,21 @@
+# Desafío 3DS del sandbox (WebView): el campo no expone su texto, se ubica entre el rótulo y SUBMIT.
+appId: com.hornero.ec.spark
+---
+- extendedWaitUntil:
+    visible: "SUBMIT"
+    timeout: 90000
+- takeScreenshot: desafio_3ds
+- tapOn:
+    below: "Enter your code below"
+    above: "SUBMIT"
+    waitToSettleTimeoutMs: 800
+- inputText: ${MAESTRO_HW_TARJETA_3DS}
+- runFlow: cerrar_teclado.yaml
+- takeScreenshot: desafio_3ds_codigo
+- tapOn:
+    text: "SUBMIT"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    notVisible: "SUBMIT"
+    timeout: 60000
+- assertNotVisible: ".*(no pudo ser procesado|No se pudo procesar).*"

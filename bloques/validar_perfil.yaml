@@ -1,0 +1,13 @@
+# El perfil muestra el correo de la cuenta, el saludo y sus datos; ya no ofrece iniciar sesión.
+appId: com.hornero.ec.spark
+---
+- tapOn:
+    text: "Perfil"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: ${MAESTRO_HW_CORREO}
+    timeout: 15000
+- assertVisible: "Hola, .+!"
+- assertVisible: "Datos de facturación"
+- assertNotVisible: "Ingresa con tu cuenta"
+- takeScreenshot: perfil

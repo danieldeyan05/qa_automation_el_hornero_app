@@ -1,0 +1,21 @@
+# Anónimo a domicilio · efectivo exacto. Equivale a 14A_compra_anonimo_delivery_pago_efectivo_me_web.py
+appId: com.hornero.ec.spark
+name: 14A_compra_anonimo_delivery_pago_efectivo_me_app
+tags:
+  - anonimo
+---
+- runFlow: ../bloques/abrir_app.yaml
+- runFlow: ../bloques/cerrar_sesion.yaml
+- runFlow: ../bloques/vaciar_carrito.yaml
+- tapOn:
+    text: "A domicilio"
+    waitToSettleTimeoutMs: 800
+- runFlow: ../bloques/elegir_direccion.yaml
+- runFlow: ../bloques/agregar_producto.yaml
+- runFlow: ../bloques/ir_a_checkout.yaml
+- runFlow: ../bloques/datos_anonimo.yaml
+- runFlow: ../bloques/efectivo_exacto.yaml
+- runFlow: ../bloques/pagar_efectivo.yaml
+- runFlow:
+    file: ../bloques/validar_pedido.yaml
+    env: { METODO: "Efectivo.*" }

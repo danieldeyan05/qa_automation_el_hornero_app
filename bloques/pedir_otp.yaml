@@ -1,0 +1,31 @@
+# Perfil › Ingresa con tu cuenta › correo CORREO_OTP › código que llega a Gmail (scripts/otp.js).
+appId: com.hornero.ec.spark
+---
+- tapOn:
+    text: "Ingresa con tu cuenta"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: "Ingresar con correo electrónico"
+    timeout: 10000
+- tapOn:
+    text: "Ingresar con correo electrónico"
+    waitToSettleTimeoutMs: 800
+- extendedWaitUntil:
+    visible: "email@mail.com"
+    timeout: 10000
+- tapOn:
+    text: "email@mail.com"
+    waitToSettleTimeoutMs: 800
+- inputText: ${CORREO_OTP}
+- evalScript: ${output.desde = Date.now()}
+- tapOn:
+    waitToSettleTimeoutMs: 800
+    text: "Continuar"
+    enabled: true
+- extendedWaitUntil:
+    visible: "Ingresa el código.*"
+    timeout: 20000
+- runScript:
+    file: ../scripts/otp.js
+    env: { CORREO_OTP: "${CORREO_OTP}" }
+- inputText: ${output.otp}

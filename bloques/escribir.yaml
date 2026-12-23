@@ -1,0 +1,9 @@
+# Escribe VALOR en un campo vacío CAMPO (index 1: la etiqueta y el campo se llaman igual).
+appId: com.hornero.ec.spark
+---
+- tapOn:
+    text: ${CAMPO}
+    index: 1
+    waitToSettleTimeoutMs: 800
+- inputText: ${VALOR}
+- runFlow: cerrar_teclado.yaml

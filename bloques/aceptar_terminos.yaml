@@ -1,0 +1,19 @@
+# Se toca el borde izquierdo (la casilla): el centro del texto es un enlace a los términos.
+appId: com.hornero.ec.spark
+---
+- scrollUntilVisible:
+    element: "Al comprar aceptas.*"
+    centerElement: true
+- runFlow:
+    when:
+      notVisible:
+        text: "Al comprar aceptas.*"
+        checked: true
+    commands:
+      - tapOn:
+          waitToSettleTimeoutMs: 800
+          text: "Al comprar aceptas.*"
+          point: "5%,50%"
+- assertVisible:
+    text: "Al comprar aceptas.*"
+    checked: true
