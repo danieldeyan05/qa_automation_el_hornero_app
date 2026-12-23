@@ -29,6 +29,9 @@ Son los mismos 19 flujos del proyecto web
 ([qa_automation_el_hornero_web](https://github.com/danieldeyan05/-qa_automation_el_hornero_web)), con los mismos
 números y datos.
 
+> ⚠️ **Necesitas tener instalado [Maestro](https://maestro.dev)**: es la herramienta que controla la app y ejecuta los
+> flujos. Sin él no corre ninguno. Ver [📦 Requisitos previos](#-requisitos-previos).
+
 Hecho con **Maestro + Python**. Cada flujo es un `.yaml` que se puede correr solo o como parte de la suite, y deja
 evidencias (capturas, video, logs y reporte HTML) de cada ejecución.
 
@@ -37,9 +40,26 @@ evidencias (capturas, video, logs y reporte HTML) de cada ejecución.
 Instala:
 
 - **Python 3.10 o superior** desde [python.org](https://www.python.org/downloads/) y **Git**.
-- **Java 17 o superior** y **Maestro**: sigue la [guía de instalación](https://docs.maestro.dev/).
+- **Maestro** (obligatorio): pasos más abajo.
+- **Java 17 o superior**, que Maestro necesita para funcionar.
 - **Android platform-tools** (`adb`) desde
   [developer.android.com](https://developer.android.com/tools/releases/platform-tools).
+
+### Instalar Maestro
+
+1. Descarga [maestro.zip](https://github.com/mobile-dev-inc/maestro/releases/download/cli-2.13.0/maestro.zip) (2.13.0, la
+   versión con la que se probó la suite).
+2. Descomprímelo en `C:\`, de modo que quede `C:\maestro\bin`.
+3. Añade esa carpeta al `PATH` de tu usuario y abre una terminal nueva:
+
+   ```powershell
+   [Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", "User") + ";C:\maestro\bin", "User")
+   ```
+
+Para otros sistemas, sigue la [guía oficial](https://docs.maestro.dev/). No hace falta Maestro Studio ni una cuenta de
+Maestro Cloud.
+
+### Comprobar la instalación
 
 `maestro` y `adb` deben estar en el `PATH`. Verifica las versiones:
 
@@ -306,6 +326,7 @@ Después de seguir [📥 Clonar el proyecto](#-clonar-el-proyecto), ten en cuent
 |---|---|---|
 | `.env` | Tiene credenciales | Créalo copiando `.env.example` y complétalo según [🔐 Variables de entorno](#-variables-de-entorno) |
 | Contraseña de aplicación de Gmail | Es personal de quien la generó | Usa la del buzón de pruebas |
+| Maestro | Es un programa aparte | Instálalo según [📦 Requisitos previos](#-requisitos-previos) |
 | APK de staging | No se versiona | Pídelo al equipo e instálalo en el dispositivo |
 | Proyecto web | Es otro repositorio | Clónalo al lado |
 | `evidencias/`, `reporte.html` | Se generan al ejecutar | Nada |
